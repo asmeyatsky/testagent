@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://example.com",
+    "goals": [
+      "Explore the landing page",
+      "Test navigation functionality"
+    ]
+  },
+  {
+    "url": "https://example.com/login",
+    "goals": [
+      "Test login flow with valid credentials",
+      "Test login flow with invalid credentials"
+    ]
+  }
+]

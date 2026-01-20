@@ -1,0 +1,72 @@
+﻿A sophisticated Test Agent shouldn't just follow a script; it should possess functional intuition—knowing that a "cart icon" should lead to a checkout and that "invalid email" should trigger a red warning.
+Here is the expanded, deep-dive PRD for Sentinel: The Autonomous Testing Engine.
+________________
+1. Deep Functional Specifications
+1.1 Multi-Modal Perception Engine
+The agent cannot rely solely on the DOM (which is often messy or obfuscated). It must use a triangulation method to understand the UI:
+* Structural Analysis: Parsing the HTML/Accessibility Tree for roles and ARIA labels.
+* Visual Analysis: Using Computer Vision (OCR + Object Detection) to "see" the spatial relationship of elements (e.g., "The 'Cancel' button is too close to the 'Submit' button").
+* Semantic Mapping: Identifying the purpose of a page. Is this a Landing Page, a Data Grid, or a Settings Modal?
+1.2 The "Self-Healing" Execution Layer
+Traditional tests break when a CSS class changes. Sentinel uses Semantic Locators:
+* Instead of looking for button.css-192jks, the agent searches for "The button containing text related to 'Payment' near the credit card input."
+* Auto-Correction: If a locator fails, the agent pauses, re-scans the page, finds the likely moved element, updates its own database, and continues the test.
+1.3 Adversarial "Chaos" Module
+This is where the agent moves from "Testing" to "QA Engineering." It generates test cases based on:
+* Boundary Value Analysis: If an input asks for age, it tries -1, 0, 150, and "abc".
+* Race Conditions: It attempts to double-click "Submit" buttons rapidly to see if duplicate entries are created.
+* State Interruption: It triggers a "Refresh" or "Back" button mid-transaction to check for state persistence.
+________________
+2. System Logic & Decision Tree
+2.1 The Reasoning Loop
+For every interaction, the agent follows the OODA Loop (Observe, Orient, Decide, Act):
+1. Observe: Capture the current URL, DOM state, and a screenshot.
+2. Orient: Compare the current state to the "Global App Map." Is this a new page?
+3. Decide: Given the goal (e.g., "Purchase Item"), what is the most logical next click?
+4. Act: Perform the action (Click, Type, Hover).
+5. Validate: Did the app respond as expected? (e.g., Did a loading spinner appear? Did the URL change?)
+________________
+3. Detailed Data Architecture
+Layer
+	Component
+	Responsibility
+	Persistence
+	Vector Database
+	Stores "Visual Embeddings" of pages to recognize them even if the code changes.
+	Memory
+	Short-Term Context
+	Tracks the steps taken in the current session to prevent infinite loops.
+	Logic
+	LLM Orchestrator
+	Translates high-level goals ("Check if login works") into low-level actions.
+	Output
+	Telemetry Store
+	Saves Video recordings, HAR files (network logs), and Console logs for every run.
+	________________
+4. Non-Functional Requirements (The "Heavy" Details)
+4.1 Scalability for 15+ Apps
+* Parallelization: The system must support "Parallel Workers." It should be able to spin up 15 Docker containers, each running a different app's test suite simultaneously.
+* Cross-Browser Consistency: Tests must be validated across Chromium, Firefox, and WebKit (Safari) via Playwright.
+4.2 Security & Privacy
+* Credential Vaulting: Integration with 1Password or AWS Secrets Manager. The Agent should never "know" the password; it should pull it from a secure vault at runtime.
+* Data Sanitization: Automatically masking PII (Personally Identifiable Information) in screenshots and logs before they are sent to an LLM provider (like OpenAI or Anthropic).
+________________
+5. The "Launch Readiness" Scoring Algorithm
+The agent doesn't just say "Pass" or "Fail." It provides a Sentinel Score ($S$):
+
+
+$$S = (W_1 \cdot C) + (W_2 \cdot R) - (W_3 \cdot B)$$
+* $C$ (Coverage): % of identified interactive elements exercised.
+* $R$ (Reliability): Success rate of "Happy Path" flows.
+* $B$ (Bugs): Weighted count of errors (Critical = 10, Warning = 1).
+* $W$ (Weights): User-defined priority levels.
+________________
+6. Project Phases (Implementation Roadmap)
+Phase 1: The "Crawler" (Weeks 1-3)
+Build the engine that can autonomously navigate your 15 apps and generate a visual "Site Map" without crashing.
+Phase 2: The "Validator" (Weeks 4-6)
+Introduce the LLM to analyze the Sitemap and write "Human-Language" test cases. Export these to Playwright scripts.
+Phase 3: The "Brain" (Weeks 7-9)
+Implement the OODA loop. The agent now runs live, observes failures, and attempts to "Self-Heal" or explain the bug in a detailed report.
+________________
+Does this level of detail align with the vision you have for the Agent? If so, I can help you write the System Prompt for the "Reasoning Layer"—this is the core logic that tells the AI how to think like a Senior QA Engineer.
